@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand: #238B45;
+  --color-brand-dark: #14532D;
+  --color-brand-secondary: #43A66A;
+  --color-brand-soft: #E8F5E9;
+  --color-brand-tint: #F3FAF4;
+  --color-ink: #183325;
+  --color-ink-muted: #718078;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    background-color: #F3FAF4;
+    color: #183325;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F3FAF4;
+    color: #183325;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    outline-color: #238B45;
+  }
+}
+
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-step-in {
+  animation: stepFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+input[type="range"].pcl-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].pcl-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #DCE8DE;
+}
+
+input[type="range"].pcl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #238B45;
+  margin-top: -5px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(20, 83, 45, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].pcl-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+input[type="range"].pcl-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #DCE8DE;
+}
+
+input[type="range"].pcl-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #238B45;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(20, 83, 45, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-step-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Projecto Corpo Leve",
+  "description": "Vídeo publicitário profissional de 30 segundos para o Projecto Corpo Leve, dedicado ao emagrecimento saudável, bem-estar e transformação corporal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
