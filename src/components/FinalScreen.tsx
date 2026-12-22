@@ -3,9 +3,12 @@ import {
   CalendarCheck2,
   CheckCircle2,
   Dumbbell,
+  ExternalLink,
   RotateCcw,
+  ShieldCheck,
+  ShoppingBag,
 } from "lucide-react";
-import { useState } from "react";
+import { OFFICIAL_CONTACTS } from "../data/contact";
 import type { Gender } from "../data/media";
 import { getContextualImage } from "../data/media";
 import type { PersonalizedProfile } from "../utils/personalization";
@@ -26,7 +29,6 @@ export function FinalScreen({
   onReplayVideo,
   onRestartAll,
 }: FinalScreenProps) {
-  const [completed, setCompleted] = useState(false);
   const isMale = gender === "male";
   const visualPhoto = getContextualImage("walk", gender);
 
@@ -157,32 +159,38 @@ export function FinalScreen({
           </button>
         </section>
 
-        {/* Final Action / Completion Confirmation */}
-        <div className="mt-10 text-center">
-          {!completed ? (
-            <button
-              type="button"
-              onClick={() => setCompleted(true)}
-              className="inline-flex h-14 min-w-[240px] items-center justify-center rounded-2xl bg-[#238B45] px-10 text-sm font-semibold tracking-wide text-white shadow-[0_14px_30px_-14px_rgba(35,139,69,0.55)] transition-colors hover:bg-[#14532D]"
-            >
-              CONTINUAR
-            </button>
-          ) : (
-            <div
-              role="status"
-              className="animate-step-in mx-auto max-w-xl rounded-3xl border border-[#238B45]/35 bg-[#E8F5E9] px-7 py-8"
-            >
-              <CheckCircle2 className="mx-auto h-10 w-10 text-[#238B45]" />
-              <p className="font-display mt-4 text-2xl font-semibold text-[#14532D] sm:text-3xl">
-                A tua experiência Corpo Leve foi concluída com sucesso!
-              </p>
-              <p className="mt-2 text-sm text-[#183325]">
-                Pequenas mudanças. Grandes conquistas.
-              </p>
-            </div>
-          )}
+        {/* EscalePay Checkout CTA */}
+        <section className="mt-10 rounded-3xl border-2 border-[#238B45]/25 bg-white p-7 text-center shadow-[0_22px_54px_-26px_rgba(35,139,69,0.28)] sm:p-10">
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#238B45] uppercase">
+            Acesso Completo · EscalePay
+          </p>
+          <h2 className="font-display mt-2 text-2xl font-semibold text-[#14532D] sm:text-3xl">
+            Garante já o teu Projecto Corpo Leve
+          </h2>
+          <p className="mx-auto mt-2.5 max-w-[52ch] text-sm leading-relaxed text-[#718078]">
+            Finaliza a tua compra com segurança através da EscalePay para
+            avançares com o teu E-book personalizado e a tua rotina saudável.
+          </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-[#718078]">
+          <div className="mt-6 flex flex-col items-center justify-center gap-3">
+            <a
+              href={OFFICIAL_CONTACTS.checkoutUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-14 w-full max-w-[340px] items-center justify-center gap-2.5 rounded-2xl bg-[#238B45] px-8 text-sm font-bold tracking-wide text-white shadow-[0_14px_30px_-12px_rgba(35,139,69,0.58)] transition-all hover:bg-[#14532D] hover:shadow-[0_18px_36px_-12px_rgba(20,83,45,0.62)] active:scale-[0.99]"
+            >
+              <ShoppingBag className="h-5 w-5" />
+              COMPRAR AGORA
+              <ExternalLink className="h-4 w-4 opacity-85" />
+            </a>
+
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#718078]">
+              <ShieldCheck className="h-4 w-4 text-[#238B45]" />
+              Pagamento seguro encaminhado para a EscalePay
+            </p>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-6 border-t border-[#E8F5E9] pt-5 text-xs font-medium text-[#718078]">
             <button
               type="button"
               onClick={onReplayVideo}
@@ -199,7 +207,7 @@ export function FinalScreen({
               Recomeçar questionário
             </button>
           </div>
-        </div>
+        </section>
       </main>
     </div>
   );

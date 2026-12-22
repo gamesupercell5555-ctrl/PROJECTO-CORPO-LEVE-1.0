@@ -12,6 +12,7 @@ export const OFFICIAL_CONTACTS = {
   tiktokUrl: "https://www.tiktok.com/@corpo.leve.ofc",
   tiktokMessage:
     "Acompanha os nossos conteúdos, dicas e novidades sobre hábitos saudáveis.",
+  checkoutUrl: "https://checkout.escalepay.com/2109624",
   assistantName: "ASSISTENTE CORPO LEVE",
   assistantGreeting:
     "Olá! 👋 Bem-vindo ao Projecto Corpo Leve. Sou o assistente virtual e estou aqui para ajudar com as tuas dúvidas. Como posso ajudar?",
